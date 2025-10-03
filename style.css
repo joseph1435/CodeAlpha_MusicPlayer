@@ -1,0 +1,216 @@
+:root {
+  --main-bg: #fff;
+  --main-fg: #222;
+  --accent: #764ba2;
+  --accent2: #667eea;
+  --shadow: 0 10px 32px rgba(0, 0, 0, 0.15);
+  --item-bg: #f7f6fa;
+  --item-active: #e8e6f8;
+  --progress-bg: #eee;
+  --progress-fg: linear-gradient(90deg, #764ba2, #667eea);
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.player-container {
+  background: var(--main-bg);
+  color: var(--main-fg);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s;
+}
+
+.music-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.cover {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.music-info h2 {
+  font-size: 1.2rem;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 1rem 0;
+}
+
+.controls button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.controls button:hover,
+#theme-toggle:hover {
+  background: var(--accent2);
+  transform: scale(1.07);
+}
+
+.progress-container {
+  background: var(--progress-bg);
+  border-radius: 5px;
+  height: 8px;
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.progress {
+  background: var(--progress-fg);
+  height: 100%;
+  width: 0%;
+  transition: width 0.2s;
+  border-radius: 5px;
+}
+
+.time {
+  text-align: center;
+  color: #555;
+  font-size: 0.98rem;
+  margin-bottom: 1rem;
+}
+
+.volume-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+input[type="range"]#volume {
+  width: 100px;
+}
+
+.playlist-section {
+  margin-top: 1.5rem;
+}
+
+.playlist {
+  margin-top: 0.4rem;
+  max-height: 170px;
+  overflow-y: auto;
+  border-radius: 8px;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.8rem;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-bottom: 0.3rem;
+  background: var(--item-bg);
+  transition:
+    background 0.2s,
+    color 0.2s;
+  font-size: 0.97rem;
+}
+
+.playlist-item.active,
+.playlist-item:hover {
+  background: var(--item-active);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  .player-container {
+    max-width: 98vw;
+    padding: 1rem;
+  }
+  .music-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .cover {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* --- DARK THEME --- */
+body.dark {
+  background: linear-gradient(120deg, #232526 0%, #414345 100%);
+}
+
+body.dark .player-container {
+  background: #24243e;
+  color: #eee;
+}
+
+body.dark .controls button,
+body.dark #theme-toggle {
+  background: #333360;
+  color: #ffe;
+}
+
+body.dark .controls button:hover,
+body.dark #theme-toggle:hover {
+  background: #764ba2;
+}
+
+body.dark .progress-container {
+  background: #444;
+}
+
+body.dark .playlist-item {
+  background: #24243e;
+}
+
+body.dark .playlist-item.active,
+body.dark .playlist-item:hover {
+  background: #4b4a70;
+  color: #ffe;
+}
